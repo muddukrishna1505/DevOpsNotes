@@ -1,0 +1,78 @@
+Bare Metal Server:
+------------------
+A Bare Metal Server is a physical server in which the operating system and applications run directly
+on the physical hardware without a hypervisor or virtualization layer.	  
+		   
+What is SSL / TLS?
+-----------------
+SSL (Secure Sockets Layer) and TLS (Transport Layer Security) are security protocols used to establish 
+an encrypted connection between a client (browser) and a server.
+
+Their primary purpose is to ensure that data transferred over a network is secure, private, and protected 
+from unauthorized access.
+
+Remember these three points for interviews
+- SSL/TLS: Encrypts communication between client and server.
+- SSL Certificate: Helps verify the identity of the server.
+- HTTPS: HTTP communication secured using TLS.
+
+Question: How do you configure SSL/TLS in AWS?
+
+Answer:
+1. Request or import an SSL/TLS certificate using AWS Certificate Manager (ACM).
+2. Validate domain ownership.
+3. Attach the certificate to an Application Load Balancer HTTPS listener (port 443).
+4. Configure the listener to forward traffic to the backend target group.
+5. Redirect HTTP traffic from port 80 to HTTPS port 443.
+
+HTTP(Hypertext Transfer Protocol) vs HTTPS(Hypertext Transfer Protocol Secure)
+     HTTP	                                              HTTPS
+   Port 80	                                         Port 443 (default)
+ No TLS encryption	                             Uses TLS encryption
+Data is not encrypted by HTTP	               Data is encrypted in transit
+Less secure	                                       Secure communication
+
+What are TCP and UDP?
+---------------------
+TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are transport-layer protocols used 
+for communication between devices over a network.
+
+Both work at Layer 4 (Transport Layer) of the OSI model.
+
+Their main purpose is to transfer data between applications running on different devices.
+
+1. TCP – Transmission Control Protocol
+TCP is a connection-oriented protocol. It establishes a connection between the client and server before 
+transferring data.
+It ensures:
+- Reliable data delivery.
+- Data arrives in the correct order.
+- Lost packets are retransmitted.
+- Error detection and flow control.
+Example: When you download a file, you need the complete file without missing data. TCP is suitable for this.
+
+2. UDP – User Datagram Protocol
+UDP is a connectionless protocol. It sends data without establishing a connection first.
+
+Characteristics:
+- No connection establishment.
+- No guarantee of delivery.
+- No guarantee of packet ordering.
+- No retransmission mechanism built into UDP.
+- Faster and has lower protocol overhead than TCP in many situations.
+
+ex: Live video calls
+
+Common TCP and UDP ports
+These are important for DevOps interviews and troubleshooting.
+Port	Protocol	Service
+22	     TCP	      SSH
+53	   TCP/UDP	      DNS
+80	    TCP	         HTTP
+443	    TCP	         HTTPS
+3306	TCP	         MySQL
+5432	TCP	       PostgreSQL
+27017	TCP	        MongoDB
+6379	TCP	         Redis
+123	    UDP	          NTP
+67, 68	UDP	          DHCP
