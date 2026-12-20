@@ -1,0 +1,118 @@
+BASH scripting Basics:
+======================
+>Simple Bash script syntax for adding two numbers.
+------------------------------------------------
+#!/bin/bash
+
+# Ask for two numbers
+echo "Enter the first number:"
+read num1
+
+echo "Enter the second number:"
+read num2
+
+# Add them
+sum=$((num1 + num2))
+
+# Print the result
+echo "The sum is: $sum"
+------------------------------------------------
+>Try to write echo statements to understand the o/p clearly
+ex: echo "disk space usage"
+    df -h
+	
+if the script has more and more lines you are not able to write echo statements then run it debug mode i.e., see below
+  set -x  #It'll show what command it is executing and it's o/p.
+ex:
+   set -x 
+   df -h    #disk space
+   nproc    #cpu
+   free -g  #memory usage   
+   
+>Use below commands in your shell script for better results
+  set -x #debug mode
+  set -e #exit the script when there is an error
+  set -o pipefail #If any pipe included and it has an error it will exit 
+  
+  set -exo pipefail #above three commands in one line but it is not recomended.
+  
+>Divisible by 3 OR divisible by 5 but NOT divisible by 15
+=========================================================
+#!/bin/bash
+
+serial=1
+
+for i in {1..100}
+do
+    if (( (i % 3 == 0 || i % 5 == 0) && i % 15 != 0 )); then
+        echo "$serial. $i"
+        ((serial++))
+    fi
+done
+============================================================
+Note: Bash does not depend on indentation to understand the code.
+
+>Between Numbers
+==============================================
+#!/bin/bash
+
+echo "Enter a number:"
+read num
+
+if (( num >= 1 && num <= 100 )); then
+    echo "Number is within the range 1–100."
+else
+    echo "Number is outside the range."
+fi
+================================================
+Note:
+[[ condition ]]  - Bash test - file checks, string compare 
+(( expression )) - arithmetic - math operations
+
+>Searching file name
+=====================================================
+#!/bin/bash
+
+echo "Enter filename:"
+read file
+
+# Generate possible filenames
+file_sh="$file.sh"
+file_txt="$file.txt"
+
+# Check exact filename first
+if [[ -f "$file" ]]; then
+    echo "File '$file' exists."
+
+# Check filename.sh
+elif [[ -f "$file_sh" ]]; then
+    echo "File '$file_sh' exists."
+
+# Check filename.txt
+elif [[ -f "$file_txt" ]]; then
+    echo "File '$file_txt' exists."
+
+else
+    echo "File does NOT exist."
+fi
+
+============================================================
+
+Note: [[ $str <= $str2 ]] - Using square brackets we can compare Strings only not numeric/numbers
+      For numeric comparision we should use paranthesis (( i <= 5 ))
+[ ] in Bash is actually a command called test.
+The test command understands only numeric operators like:
+
+-eq → equal
+
+-ne → not equal
+
+-lt → less than
+
+-gt → greater than
+
+-le → less or equal
+
+-ge → greater or equal
+
+[ 10 -gt 5 ]  → true	  
