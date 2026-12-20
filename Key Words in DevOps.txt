@@ -64,6 +64,7 @@ Characteristics:
 ex: Live video calls
 
 Common TCP and UDP ports
+------------------------
 These are important for DevOps interviews and troubleshooting.
 Port	Protocol	Service
 22	     TCP	      SSH
@@ -76,3 +77,5 @@ Port	Protocol	Service
 6379	TCP	         Redis
 123	    UDP	          NTP
 67, 68	UDP	          DHCP
+
+
