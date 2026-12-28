@@ -1,0 +1,38 @@
+What is GitOps?
+GitOps is a modern DevOps practice where Git (a version control system) is used as the single source of truth for defining 
+and managing your infrastructure and application configurations.
+In short we can say it tracking the CD(Continuous delivery and deployment)as well.
+
+How GitOps Works (Step-by-Step)
+
+1.Declare desired state in Git
+Example: Kubernetes manifests or Terraform files define what your infrastructure or app should look like.
+
+2.Push to Git repository
+When you commit or merge a change, Git records it (with full history, versioning, and approvals).
+
+3.GitOps operator detects change
+A tool like Argo CD or Flux watches the repo for updates.
+
+4.Operator applies changes automatically
+It syncs your actual environment (cluster, cloud resources, etc.) with what’s declared in Git.
+
+5.Continuous reconciliation
+If someone makes a manual change outside Git (called “drift”), the operator detects it and corrects it — keeping systems consistent.
+
+1. Argo CD:
+----------
+What it is:
+A declarative, GitOps continuous delivery tool for Kubernetes, maintained by the CNCF (Cloud Native Computing Foundation).
+
+How it works:
+Watches your Git repository for changes to Kubernetes manifests or Helm charts.
+Automatically syncs the desired state (from Git) with the actual state in the cluster.
+Provides a web UI, CLI, and API to visualize and manage deployments.
+Common use case:
+Deploy microservices to Kubernetes clusters.
+Rollback instantly by reverting a Git commit.
+Visualize the sync status and app health.
+
+✅ Example workflow:
+Commit updated Kubernetes manifests → Argo CD detects change → Applies to cluster → Monitors health.
